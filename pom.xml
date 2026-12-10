@@ -51,6 +51,11 @@ POSSIBILITY OF SUCH DAMAGE.
   <name>laaws-metadataextractor-common</name>
   <description>The metadata extraction code of the LOCKSS Daemon</description>
 
+  <properties>
+    <!-- Needs lockss-legacy repository for lockss-plugins -->
+    <repository.enabled.lockss-legacy>true</repository.enabled.lockss-legacy>
+  </properties>
+
   <dependencies>
 
     <dependency>
