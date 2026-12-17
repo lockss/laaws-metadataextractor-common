@@ -40,7 +40,7 @@ import org.lockss.metadata.ItemMetadata;
 import org.lockss.util.Logger;
 import org.lockss.util.rest.RestUtil;
 import org.springframework.http.*;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 
 /**
  * A client for the REST web service operation that stores the metadata of an
@@ -81,8 +81,8 @@ public class StoreAuItemClient {
       log.debug3(DEBUG_HEADER + "password = '" + password + "'");
 
     // Initialize the request to the REST service.
-    RestTemplate restTemplate =
-	RestUtil.getRestTemplate(1000*timeoutValue, 1000*timeoutValue);
+    RestClient restClient =
+	RestUtil.getRestClient(1000*timeoutValue, 1000*timeoutValue);
 
     HttpHeaders headers = new HttpHeaders();
     headers.setContentType(MediaType.APPLICATION_JSON);
@@ -94,7 +94,7 @@ public class StoreAuItemClient {
 
     // Make the request to the REST service and get its response.
     ResponseEntity<Long> response =
-	restTemplate.exchange(restServiceLocation + "/aus", HttpMethod.POST,
+	RestUtil.exchange(restClient, restServiceLocation + "/aus", HttpMethod.POST,
 	    new HttpEntity<ItemMetadata>(item, headers), Long.class);
 
     HttpStatusCode statusCode = response.getStatusCode();

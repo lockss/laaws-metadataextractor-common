@@ -43,7 +43,7 @@ import org.lockss.config.CurrentConfig;
 import org.lockss.util.Logger;
 import org.lockss.util.rest.RestUtil;
 import org.springframework.http.*;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 
 /**
  * A client for the REST web service operation that deletes the metadata of an
@@ -84,8 +84,8 @@ public class DeleteAuItemsClient {
       log.debug3(DEBUG_HEADER + "password = '" + password + "'");
 
     // Initialize the request to the REST service.
-    RestTemplate restTemplate =
-	RestUtil.getRestTemplate(1000*timeoutValue, 1000*timeoutValue);
+    RestClient restClient =
+	RestUtil.getRestClient(1000*timeoutValue, 1000*timeoutValue);
 
     HttpHeaders headers = new HttpHeaders();
     headers.setContentType(MediaType.APPLICATION_JSON);
@@ -103,7 +103,7 @@ public class DeleteAuItemsClient {
 
     // Make the request to the REST service and get its response.
     ResponseEntity<Integer> response =
-	restTemplate.exchange(uri,
+	RestUtil.exchange(restClient, uri,
 	    HttpMethod.DELETE, new HttpEntity<String>(null, headers),
 	    Integer.class);
 
